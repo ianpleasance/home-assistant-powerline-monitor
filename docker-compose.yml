@@ -8,8 +8,15 @@ services:
     cap_add:
       - NET_RAW
       - NET_ADMIN
+    volumes:
+      - ./config:/config:ro          # adapters.json: edit without rebuilding
     environment:
-      # Host interface the tools use. On your box the wired NIC is a bridge port,
-      # so use the bridge (br0), not enp1s0.
+      # On this host the wired NIC is a bridge port, so use the bridge (br0).
       PLC_IFACE: ${PLC_IFACE:-br0}
+      MQTT_HOST: ${MQTT_HOST:-192.168.0.99}
+      MQTT_PORT: ${MQTT_PORT:-1883}
+      MQTT_USER: ${MQTT_USER:-}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:-}
+      POLL_INTERVAL: ${POLL_INTERVAL:-60}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
     restart: unless-stopped

@@ -1,0 +1,5 @@
+Number of stations: 1
+Station 1:
+  Destination Address (DA):  6c:4c:bc:78:37:04
+  Avg PHY Data Rate to DA:   105 Mbps
+  Avg PHY Data Rate from DA:  88 Mbps

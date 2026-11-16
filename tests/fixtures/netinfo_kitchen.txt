@@ -1,0 +1,12 @@
+Number of networks: 1
+Network 1:
+  NID:                             0a9f62642101cc (SL-SC)
+  SNID:                            5
+  TEI:                             77
+  CCo MAC Address:                 98:48:27:bf:09:a8
+  Backup CCo MAC Address:          00:00:00:00:00:00
+  Number of Coordinating Networks: 0
+  Station Role:                    STA
+  Network Kind:                    IN_HOME_NETWORK
+  Status:                          JOINED
+

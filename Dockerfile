@@ -31,15 +31,16 @@ RUN gprbuild -p -P pla_util.gpr
 FROM debian:13-slim
 # Runtime libraries for pla-util (same set as upstream's Dockerfile) plus iproute2 for `ip`.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        iproute2 python3 \
+        iproute2 python3 python3-paho-mqtt \
         libgnat-14 libgpg-error0 liblz4-1 libzstd1 liblzma5 libgcrypt20 \
         libcap2 libsystemd0 libpcap0.8t64 libdbus-1-3 libgcc-s1 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build-plc /out/usr/local/bin/ /usr/local/bin/
 COPY --from=build-pla /pla-util/bin/pla-util /usr/local/bin/pla-util
 COPY probe.sh /usr/local/bin/probe.sh
+COPY app/ /app/
 RUN chmod +x /usr/local/bin/probe.sh \
     && ldd /usr/local/bin/pla-util | (! grep "not found")
 
-# Default: sleep so you can `docker exec` into it and run tools interactively.
-CMD ["sleep", "infinity"]
+# Runs the monitor. `docker exec powerline-monitor probe.sh br0` still works alongside it.
+CMD ["python3", "/app/powerline_monitor.py"]

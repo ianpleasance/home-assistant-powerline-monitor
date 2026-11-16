@@ -1,38 +1,57 @@
-# powerline-monitor — phase 1
+# powerline-monitor
 
-One container, two tools, because TP-Link adapters use two different chip families:
+Polls TP-Link powerline adapters and publishes them to MQTT so Home Assistant
+auto-creates devices and sensors.
 
-| Tool | Chips | Your adapters (likely) |
+Phase 1 (done): probe tools. Phase 2 (this): MQTT + HA discovery.
+
+## Tools in the image
+
+| Tool | Chips | Used for |
 |---|---|---|
-| `pla-util` | Broadcom | TL-PA9020P, probably TL-PA717 |
-| open-plc-utils (`plcstat`, `plcID`, ...) | Qualcomm Atheros | TL-PA411 (probably) |
+| `pla-util` | Broadcom (TL-PA9020P, TL-PA717) | the monitor |
+| open-plc-utils (`plcstat`, ...) | Qualcomm Atheros | probing only; no adapter has needed it so far |
 
-Status: open-plc-utils is verified to compile. The combined image has NOT been
-built or run end to end — the first `docker compose build` is its first test.
-If the build fails, paste the error.
+## Setup (on 192.168.0.99)
 
-## Run (on 192.168.0.99)
+    cp .env.example .env && nano .env      # set MQTT_USER / MQTT_PASSWORD
+    docker compose up -d --build --remove-orphans
+    docker logs -f powerline-monitor
 
-    docker compose up -d --build
-    docker exec powerline-monitor probe.sh br0 > probe-all.txt
+In Home Assistant the MQTT integration must be set up against the same Mosquitto.
+Devices appear automatically (Settings > Devices > MQTT).
 
-Use `br0` (your bridge), not `enp1s0`: the NIC is a bridge port, so replies are
-captured by the bridge before a raw socket on enp1s0 can see them.
-The container needs `network_mode: host` + `NET_RAW`: powerline management is raw
-Ethernet (ethertype 0x88E1), not IP.
+## What you get, per adapter (one HA device each)
 
-To query one adapter by MAC instead of broadcast:
+- **Online** (connectivity): answers queries and is joined to a powerline network
+- **Network role**: CCO or STA (diagnostic)
+- **Linked peers**: peers with a measured link (diagnostic)
+- **PHY rate to <adapter>** (Mbit/s): one per other adapter on the same network.
+  Each adapter reports its own "to" rate, so both directions of a link are measured
+  from their own side.
 
-    docker exec powerline-monitor probe.sh br0 AA:BB:CC:DD:EE:FF
+State topics: `powerline/<mac-no-colons>/state` (retained). Availability:
+`powerline/bridge/status` — if the container dies, entities go *unavailable*
+(not "off"), so a dead monitor can't look like a dead powerline.
 
-## Safety
+## Config
 
-`probe.sh` only runs read commands. pla-util also has `reset`, `restart`,
-`set-nmk` and `set-hfid`, which change adapters — don't run those by accident.
+`config/adapters.json` lists adapters (MAC, name, model, network). No keys or
+passwords are stored or needed. To add the Spare PA9020P (98:48:27:BF:14:60)
+or anything else, add an entry and restart.
 
-## Handy commands
+## Notes / limitations
 
-    docker exec powerline-monitor pla-util -i br0 -t 2000 discover
-    docker exec powerline-monitor pla-util -i br0 -t 2000 get-network-info any
-    docker exec powerline-monitor pla-util -i br0 -t 2000 get-network-stats
-    docker exec powerline-monitor pla-util --help
+- PHY rates are averages reported by the adapters. An idle link may show no value
+  (unknown) until there is traffic between the pair.
+- The TL-PA411 (probably Qualcomm) isn't covered by pla-util; it's not in the config.
+- Read-only: only `get-network-info` and `get-network-stats` are ever run.
+
+## Tests
+
+    python3 -I -m unittest discover -s tests -v
+
+## Probing by hand
+
+    docker exec powerline-monitor probe.sh br0
+    docker exec powerline-monitor pla-util -i br0 -t 2000 -p 98:48:27:BF:06:1F get-network-stats

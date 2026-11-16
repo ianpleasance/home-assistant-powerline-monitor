@@ -1,0 +1,8 @@
+{
+  "adapters": [
+    {"mac": "98:48:27:bf:06:1f", "name": "Kitchen",     "model": "TL-PA9020P", "network": "house"},
+    {"mac": "98:48:27:bf:09:a8", "name": "Living Room", "model": "TL-PA9020P", "network": "house"},
+    {"mac": "6c:4c:bc:78:3c:b7", "name": "Garage",      "model": "TL-PA717",   "network": "outbuildings"},
+    {"mac": "6c:4c:bc:78:37:04", "name": "Bee Hut",     "model": "TL-PA717",   "network": "outbuildings"}
+  ]
+}

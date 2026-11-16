@@ -1,0 +1,5 @@
+.env
+*.tar.gz
+__pycache__/
+tests/
+probe-*.txt
