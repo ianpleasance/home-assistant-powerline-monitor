@@ -1,0 +1,15 @@
+services:
+  powerline-monitor:
+    build: .
+    container_name: powerline-monitor
+    # Powerline management uses raw Ethernet frames (ethertype 0x88E1), not IP,
+    # so the container must share the host's network stack.
+    network_mode: host
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    environment:
+      # Host interface the tools use. On your box the wired NIC is a bridge port,
+      # so use the bridge (br0), not enp1s0.
+      PLC_IFACE: ${PLC_IFACE:-br0}
+    restart: unless-stopped

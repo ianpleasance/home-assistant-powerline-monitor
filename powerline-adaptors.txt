@@ -1,0 +1,38 @@
+House network
+
+Kitchen
+  Model: TL-PA9020P(UK) Ver 4.0
+  Serial: 220B1A8A01341
+  Powerline Key: UCAK-QAGM-DAWM-WFRS
+  Powerline Mac: 98-48-27-BF-06-1F
+Living Room
+  Model: TL-PA9020P(UK) Ver 4.0
+  Serial: 220B1A8B00921
+  Powerline Key: MADA-DIRN-PHLU-TQZE
+  Powerline Mac: 98-48-27-BF-09-A8
+Spare
+  Model: TL-PA9020P(UK) Ver 4.0
+  Serial: 220B1A8A01047
+  Powerline Key: QJIM-PDFE-KMQN-QDAR
+  Powerline Mac: 98-48-27-BF-14-60
+Spare
+  Model: TL-PA411
+  Serial: 214B197A00754
+  Powerline Key: BQUX-LNOD-DBVU-AHHT
+  Powerline MAC: 14-CC-20-9F-D2-C5
+
+----
+
+Outbuildings  network
+
+Garage
+  Model: TL-PA717
+  Serial: 225B627A03111 UK/4.0
+  Powerline Key:TDXB0DERC-PLQQ-EIUD
+  Powerline Mac: 6C-4C-BC-78-3C-B7
+Bee Hut
+  Model: TL-PA717
+  Serial: 225B627B03111 UK/4.0
+  Powerline Key: NIWC-TEUH-NKMG-WESC
+  Powerline Mac: 6C-4C-BC-78-37-04
+
