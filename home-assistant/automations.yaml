@@ -1,0 +1,144 @@
+- alias: Powerline adapter offline
+  id: powerline_adapter_offline
+  mode: parallel
+  max: 10
+  triggers:
+    - trigger: state
+      entity_id:
+        - binary_sensor.powerline_kitchen_online
+        - binary_sensor.powerline_kitchen_smarthome_online
+        - binary_sensor.powerline_living_room_online
+        - binary_sensor.powerline_guest_bedroom_3_online
+        - binary_sensor.powerline_garage_online
+        - binary_sensor.powerline_bee_hut_online
+      to: "off"
+      for: "00:05:00"
+  actions:
+    - action: notify.mobile_app_ians_galaxy_a53
+      data:
+        title: Powerline adapter offline
+        message: "{{ trigger.to_state.name | replace(' Online', '') }} has been unreachable for 5 minutes."
+        data:
+          tag: "{{ trigger.entity_id }}"
+          group: powerline
+
+- alias: Powerline adapter recovered
+  id: powerline_adapter_recovered
+  mode: parallel
+  max: 10
+  triggers:
+    - trigger: state
+      entity_id:
+        - binary_sensor.powerline_kitchen_online
+        - binary_sensor.powerline_kitchen_smarthome_online
+        - binary_sensor.powerline_living_room_online
+        - binary_sensor.powerline_guest_bedroom_3_online
+        - binary_sensor.powerline_garage_online
+        - binary_sensor.powerline_bee_hut_online
+      from: "off"
+      to: "on"
+  conditions:
+    - condition: template
+      value_template: "{{ (now() - trigger.from_state.last_changed).total_seconds() >= 300 }}"
+  actions:
+    - action: notify.mobile_app_ians_galaxy_a53
+      data:
+        title: Powerline adapter recovered
+        message: "{{ trigger.to_state.name | replace(' Online', '') }} is back online."
+        data:
+          tag: "{{ trigger.entity_id }}"
+          group: powerline
+
+- alias: Powerline link rate low
+  id: powerline_link_rate_low
+  mode: parallel
+  max: 20
+  triggers:
+    - trigger: numeric_state
+      entity_id:
+        - sensor.powerline_kitchen_phy_rate_to_living_room
+        - sensor.powerline_living_room_phy_rate_to_kitchen
+        - sensor.powerline_kitchen_phy_rate_to_guest_bedroom_3
+        - sensor.powerline_guest_bedroom_3_phy_rate_to_kitchen
+        - sensor.powerline_living_room_phy_rate_to_guest_bedroom_3
+        - sensor.powerline_guest_bedroom_3_phy_rate_to_living_room
+        - sensor.powerline_kitchen_phy_rate_to_kitchen_smarthome
+        - sensor.powerline_kitchen_smarthome_phy_rate_to_kitchen
+        - sensor.powerline_living_room_phy_rate_to_kitchen_smarthome
+        - sensor.powerline_kitchen_smarthome_phy_rate_to_living_room
+        - sensor.powerline_guest_bedroom_3_phy_rate_to_kitchen_smarthome
+        - sensor.powerline_kitchen_smarthome_phy_rate_to_guest_bedroom_3
+        - sensor.powerline_garage_phy_rate_to_bee_hut
+        - sensor.powerline_bee_hut_phy_rate_to_garage
+      below: 20
+      for: "00:10:00"
+  actions:
+    - variables:
+        link: "{{ trigger.entity_id }}"
+        link_name: "{{ trigger.to_state.name }}"
+    - action: notify.mobile_app_ians_galaxy_a53
+      data:
+        title: Powerline link slow
+        message: "{{ link_name }} has been below 20 Mbps for 10 minutes (now {{ trigger.to_state.state }})."
+        data:
+          tag: "{{ link }}"
+          group: powerline
+    # Recovery is part of the same run, so it can only follow a low alert.
+    - wait_template: "{{ states(link) | float(0) > 30 }}"
+      timeout: "24:00:00"
+      continue_on_timeout: false
+    - delay: "00:05:00"
+    - condition: template
+      value_template: "{{ states(link) | float(0) > 30 }}"
+    - action: notify.mobile_app_ians_galaxy_a53
+      data:
+        title: Powerline link recovered
+        message: "{{ link_name }} is back to {{ states(link) }} Mbps."
+        data:
+          tag: "{{ link }}"
+          group: powerline
+
+- alias: Powerline monitor stopped
+  id: powerline_monitor_stopped
+  mode: single
+  triggers:
+    - trigger: mqtt
+      topic: powerline/bridge/status
+      payload: "offline"
+      id: offline
+    - trigger: homeassistant
+      event: start
+      id: ha_start
+  conditions:
+    - condition: template
+      value_template: "{{ trigger.id == 'offline' or not is_state('binary_sensor.powerline_kitchen_online', ['on', 'off']) }}"
+  actions:
+    - delay: "00:02:00"
+    - condition: template
+      value_template: "{{ states('binary_sensor.powerline_kitchen_online') in ['unavailable', 'unknown'] }}"
+    - action: notify.mobile_app_ians_galaxy_a53
+      data:
+        title: Powerline monitor stopped
+        message: "The powerline-monitor container is not reporting. Adapter alerts are disabled until it is back."
+        data:
+          tag: powerline_monitor
+          group: powerline
+
+- alias: Powerline monitor restored
+  id: powerline_monitor_restored
+  mode: single
+  triggers:
+    - trigger: mqtt
+      topic: powerline/bridge/status
+      payload: "online"
+  conditions:
+    - condition: template
+      value_template: "{{ state_attr('automation.powerline_monitor_stopped', 'last_triggered') is not none and (now() - state_attr('automation.powerline_monitor_stopped', 'last_triggered')).total_seconds() < 86400 }}"
+  actions:
+    - action: notify.mobile_app_ians_galaxy_a53
+      data:
+        title: Powerline monitor restored
+        message: "The powerline-monitor container is reporting again."
+        data:
+          tag: powerline_monitor
+          group: powerline

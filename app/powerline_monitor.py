@@ -154,6 +154,27 @@ class Monitor:
         self.client = client
         self._warned_unknown = set()
         self._hfid = {}  # mac -> (identifier, monotonic time fetched)
+        self.tries = int(os.environ.get("QUERY_TRIES", "3"))
+        self.retry_delay = 1.0  # seconds between attempts
+
+    def run_retry(self, adapter, command, usable):
+        """Run a query, retrying while the result is not usable.
+
+        A single missed management frame (powerline is lossy) must not flip an
+        adapter offline or drop its links for a whole poll. Returns the last
+        output, which may be unusable if every attempt failed."""
+        out = None
+        for attempt in range(1, self.tries + 1):
+            out = self.run(adapter["mac"], command)
+            if usable(out):
+                if attempt > 1:
+                    log.warning("%s: %s succeeded on attempt %d", adapter["name"], command, attempt)
+                return out
+            if attempt < self.tries:
+                time.sleep(self.retry_delay)
+        log.warning("%s: %s gave no usable result after %d attempts",
+                    adapter["name"], command, self.tries)
+        return out
 
     # ---- polling ---------------------------------------------------------
     def firmware(self, mac):
@@ -177,14 +198,14 @@ class Monitor:
 
     def poll(self, adapter):
         mac = adapter["mac"]
-        info = self.run(mac, "get-network-info")
+        info = self.run_retry(adapter, "get-network-info", lambda o: bool(parse_networks(o)))
         joined = next((n for n in parse_networks(info)
                        if n.get("status") == "JOINED"), None)
         if joined is None:
             return {"online": False, "role": None, "network_id": None,
                     "coordinator": None, "firmware": self._hfid.get(mac, (None,))[0],
                     "other_networks": None, "peer_count": 0, "links": {}}
-        stats = self.run(mac, "get-network-stats")
+        stats = self.run_retry(adapter, "get-network-stats", lambda o: bool(parse_stats(o)))
         links = {}
         for link in parse_stats(stats):
             if link["peer"] not in self.by_mac and link["peer"] not in self._warned_unknown:
@@ -386,4 +407,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

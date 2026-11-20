@@ -1,0 +1,168 @@
+title: Powerline
+views:
+  - icon: mdi:flash
+    max_columns: 3
+    path: powerline
+    sections:
+      - cards:
+          - heading: Kitchen
+            icon: mdi:power-socket-uk
+            type: heading
+          - entities:
+              - binary_sensor.powerline_kitchen_online
+              - sensor.powerline_kitchen_last_update
+              - sensor.powerline_kitchen_network_role
+              - sensor.powerline_kitchen_network_coordinator
+              - sensor.powerline_kitchen_network_id
+              - sensor.powerline_kitchen_firmware_identifier
+              - sensor.powerline_kitchen_linked_peers
+              - sensor.powerline_kitchen_other_networks_heard
+              - sensor.powerline_kitchen_phy_rate_to_living_room
+              - sensor.powerline_kitchen_phy_rate_from_living_room
+              - sensor.powerline_kitchen_signal_from_living_room
+              - sensor.powerline_kitchen_phy_rate_to_guest_bedroom_3
+              - sensor.powerline_kitchen_phy_rate_from_guest_bedroom_3
+              - sensor.powerline_kitchen_signal_from_guest_bedroom_3
+              - sensor.powerline_kitchen_phy_rate_to_kitchen_smarthome
+              - sensor.powerline_kitchen_phy_rate_from_kitchen_smarthome
+              - sensor.powerline_kitchen_signal_from_kitchen_smarthome
+            type: entities
+        type: grid
+      - cards:
+          - heading: Kitchen SmartHome
+            icon: mdi:power-socket-uk
+            type: heading
+          - entities:
+              - binary_sensor.powerline_kitchen_smarthome_online
+              - sensor.powerline_kitchen_smarthome_last_update
+              - sensor.powerline_kitchen_smarthome_network_role
+              - sensor.powerline_kitchen_smarthome_network_coordinator
+              - sensor.powerline_kitchen_smarthome_network_id
+              - sensor.powerline_kitchen_smarthome_firmware_identifier
+              - sensor.powerline_kitchen_smarthome_linked_peers
+              - sensor.powerline_kitchen_smarthome_other_networks_heard
+              - sensor.powerline_kitchen_smarthome_phy_rate_to_kitchen
+              - sensor.powerline_kitchen_smarthome_phy_rate_from_kitchen
+              - sensor.powerline_kitchen_smarthome_signal_from_kitchen
+              - sensor.powerline_kitchen_smarthome_phy_rate_to_living_room
+              - sensor.powerline_kitchen_smarthome_phy_rate_from_living_room
+              - sensor.powerline_kitchen_smarthome_signal_from_living_room
+              - sensor.powerline_kitchen_smarthome_phy_rate_to_guest_bedroom_3
+              - sensor.powerline_kitchen_smarthome_phy_rate_from_guest_bedroom_3
+              - sensor.powerline_kitchen_smarthome_signal_from_guest_bedroom_3
+            type: entities
+        type: grid
+      - cards:
+          - heading: Living Room
+            icon: mdi:power-socket-uk
+            type: heading
+          - entities:
+              - binary_sensor.powerline_living_room_online
+              - sensor.powerline_living_room_last_update
+              - sensor.powerline_living_room_network_role
+              - sensor.powerline_living_room_network_coordinator
+              - sensor.powerline_living_room_network_id
+              - sensor.powerline_living_room_firmware_identifier
+              - sensor.powerline_living_room_linked_peers
+              - sensor.powerline_living_room_other_networks_heard
+              - sensor.powerline_living_room_phy_rate_to_kitchen
+              - sensor.powerline_living_room_phy_rate_from_kitchen
+              - sensor.powerline_living_room_signal_from_kitchen
+              - sensor.powerline_living_room_phy_rate_to_guest_bedroom_3
+              - sensor.powerline_living_room_phy_rate_from_guest_bedroom_3
+              - sensor.powerline_living_room_signal_from_guest_bedroom_3
+              - sensor.powerline_living_room_phy_rate_to_kitchen_smarthome
+              - sensor.powerline_living_room_phy_rate_from_kitchen_smarthome
+              - sensor.powerline_living_room_signal_from_kitchen_smarthome
+            type: entities
+        type: grid
+      - cards:
+          - heading: Guest Bedroom 3
+            icon: mdi:power-socket-uk
+            type: heading
+          - entities:
+              - binary_sensor.powerline_guest_bedroom_3_online
+              - sensor.powerline_guest_bedroom_3_last_update
+              - sensor.powerline_guest_bedroom_3_network_role
+              - sensor.powerline_guest_bedroom_3_network_coordinator
+              - sensor.powerline_guest_bedroom_3_network_id
+              - sensor.powerline_guest_bedroom_3_firmware_identifier
+              - sensor.powerline_guest_bedroom_3_linked_peers
+              - sensor.powerline_guest_bedroom_3_other_networks_heard
+              - sensor.powerline_guest_bedroom_3_phy_rate_to_kitchen
+              - sensor.powerline_guest_bedroom_3_phy_rate_from_kitchen
+              - sensor.powerline_guest_bedroom_3_signal_from_kitchen
+              - sensor.powerline_guest_bedroom_3_phy_rate_to_living_room
+              - sensor.powerline_guest_bedroom_3_phy_rate_from_living_room
+              - sensor.powerline_guest_bedroom_3_signal_from_living_room
+              - sensor.powerline_guest_bedroom_3_phy_rate_to_kitchen_smarthome
+              - sensor.powerline_guest_bedroom_3_phy_rate_from_kitchen_smarthome
+              - sensor.powerline_guest_bedroom_3_signal_from_kitchen_smarthome
+            type: entities
+        type: grid
+      - cards:
+          - heading: Garage
+            icon: mdi:power-socket-uk
+            type: heading
+          - entities:
+              - binary_sensor.powerline_garage_online
+              - sensor.powerline_garage_last_update
+              - sensor.powerline_garage_network_role
+              - sensor.powerline_garage_network_coordinator
+              - sensor.powerline_garage_network_id
+              - sensor.powerline_garage_firmware_identifier
+              - sensor.powerline_garage_linked_peers
+              - sensor.powerline_garage_other_networks_heard
+              - sensor.powerline_garage_phy_rate_to_bee_hut
+              - sensor.powerline_garage_phy_rate_from_bee_hut
+              - sensor.powerline_garage_signal_from_bee_hut
+            type: entities
+        type: grid
+      - cards:
+          - heading: Bee Hut
+            icon: mdi:power-socket-uk
+            type: heading
+          - entities:
+              - binary_sensor.powerline_bee_hut_online
+              - sensor.powerline_bee_hut_last_update
+              - sensor.powerline_bee_hut_network_role
+              - sensor.powerline_bee_hut_network_coordinator
+              - sensor.powerline_bee_hut_network_id
+              - sensor.powerline_bee_hut_firmware_identifier
+              - sensor.powerline_bee_hut_linked_peers
+              - sensor.powerline_bee_hut_other_networks_heard
+              - sensor.powerline_bee_hut_phy_rate_to_garage
+              - sensor.powerline_bee_hut_phy_rate_from_garage
+              - sensor.powerline_bee_hut_signal_from_garage
+            type: entities
+        type: grid
+      - cards:
+          - heading: House link rates (24h)
+            type: heading
+          - entities:
+              - entity: sensor.powerline_kitchen_phy_rate_to_living_room
+              - entity: sensor.powerline_living_room_phy_rate_to_kitchen
+              - entity: sensor.powerline_kitchen_phy_rate_to_guest_bedroom_3
+              - entity: sensor.powerline_guest_bedroom_3_phy_rate_to_kitchen
+              - entity: sensor.powerline_living_room_phy_rate_to_guest_bedroom_3
+              - entity: sensor.powerline_guest_bedroom_3_phy_rate_to_living_room
+              - entity: sensor.powerline_kitchen_phy_rate_to_kitchen_smarthome
+              - entity: sensor.powerline_kitchen_smarthome_phy_rate_to_kitchen
+              - entity: sensor.powerline_living_room_phy_rate_to_kitchen_smarthome
+              - entity: sensor.powerline_kitchen_smarthome_phy_rate_to_living_room
+              - entity: sensor.powerline_guest_bedroom_3_phy_rate_to_kitchen_smarthome
+              - entity: sensor.powerline_kitchen_smarthome_phy_rate_to_guest_bedroom_3
+            hours_to_show: 24
+            type: history-graph
+          - heading: Outbuildings link rates (24h)
+            type: heading
+          - entities:
+              - entity: sensor.powerline_garage_phy_rate_to_bee_hut
+              - entity: sensor.powerline_bee_hut_phy_rate_to_garage
+            hours_to_show: 24
+            type: history-graph
+        column_span: 3
+        type: grid
+    title: Powerline
+    type: sections
+
